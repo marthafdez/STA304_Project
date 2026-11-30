@@ -1,0 +1,51 @@
+Total: 6.3 / 7
+
+AI DISCLOSURE
+I used an AI tool (Claude) to help turn my spoken and typed notes into more detailed written feedback. I did not upload your project, your code, or any part of your app into an LLM. The AI only expanded and clarified my own comments so I could return faster and more detailed feedback. The marks and the judgments behind them are mine.
+
+RUBRIC BREAKDOWN
+
+Deployment & Accessibility (1 / 1)
+
+Interactive Plots (2.5 / 2.5)
+
+Filtering & Display Controls (1.5 / 1.5)
+
+Interpretation of Results (0.55 / 1)
+- Interpretations accompany the key outputs and are understandable: 0.15 / 0.6
+Comment: Several tabs report two tests for the same question, the ANOVA assumption is stated incorrectly, and the caveats are generic. See comments 2 to 4 and 6 to 8.
+
+Organization & Usability (0.75 / 1)
+- Logically organized and easy to navigate: 0.4 / 0.5
+- Plots properly labelled and the app is polished: 0.35 / 0.5
+Comment: The Holm comparisons are not shown. See comment 1.
+
+
+DETAILED COMMENTS
+
+1. "Importance of Factors" tab: pairwise comparisons
+You write: "Are some factors rated as more important than others? The factors are not all rated the same: if students cared about them equally, differences this large would be unlikely (Friedman test, p = .018). That test does not say which factors differ, so we also compared every pair of factors (10 comparisons), using a stricter cut-off to allow for making so many comparisons (Holm correction)."
+I do not see the 10 comparisons with the Holm correction anywhere, and it could have been an interesting table to see. Show the 10 pairs with their adjusted p-values.
+
+2. "Housing type by student status": two tests
+You have a subtitle "Chi-square test and Fisher's exact test" and report both. Do not do both tests for the same thing. Stick to one. Running two tests on the same hypothesis gives you two chances to find a small p-value, so the overall error rate is no longer the 5% you think it is. It also leaves the reader guessing which one your conclusion comes from, and what you would have done if they disagreed. Choose the test before looking at the results, based on the expected counts (chi-square when they are large enough, Fisher's exact test when they are not), and report only that one.
+
+3. "Housing satisfaction by housing type": two tests
+In the same way, you do both the Kruskal-Wallis test and the ANOVA when you should stick to one. Pick the one whose assumptions you can defend for your data, and report only that.
+
+4. ANOVA assumption
+I would not say this: "The ANOVA assumes ratings in each group roughly follow a bell curve." ANOVA assumes that the residuals follow a Gaussian distribution (with constant variance). The assumption is about the residuals from the fitted model, not about the raw ratings. Check it on the residuals.
+
+5. Housing categories
+The categories in "Housing satisfaction by housing type" are quite weird because they are not mutually exclusive. For instance, someone can be off campus and living with family, or off campus and living with roommates. I should have pointed this out earlier, so I did not take marks off for it.
+
+6. AIC caveat
+I would not add this caveat, since it is obvious once you use AIC: "the sample is small, and AIC selection is aimed at prediction rather than at testing which factors matter. Treat these results as exploratory." You do not need to re-explain statistics. What matters most is plain-language conclusions about the study.
+
+7. AIC and BIC
+You mention you used AIC, but you report the BIC value as well. How come? I guess they both give the same result, but what would you have done if they contradicted each other? Again, it is too dangerous to run too many different criteria or tests. Pick one and stick to it.
+
+8. Generic caveats
+These apply to all groups and all observational studies, not just yours, so I would not elaborate on them. You are stating the obvious.
+- "Answers are self-reported and may not be perfectly accurate."
+- "The results describe our respondents only and should not be generalized to all students."
